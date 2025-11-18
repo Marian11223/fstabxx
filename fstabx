@@ -78,7 +78,7 @@ show_menu()
        echo -e ""
        echo "   ************ FSTABX **************"
        echo "   Created by S.Alexandru alexandrumarianstefan@gmail.com"
-       echo "   Version 0.3"
+       echo "   Version 0.4"
        echo "   1. Add partition Linux in /etc/fstab"
        echo "   2. Add partition Windows in /etc/fstab"
        echo "   3. Add partition swap in /etc/fstab"
