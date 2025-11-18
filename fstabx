@@ -1,31 +1,52 @@
 #!/bin/bash
-function partition_linux(){
+function partition_linux()
+{
 echo -e "       Partition: "
 read partitie
 echo -e "       Mountpoint: "
 read mountpoint
 echo -e "       Type: "
 read type
-echo `blkid $partitie | awk '{print $2}'` $mountpoint $type defaults 0 0 >> /etc/fstab
+echo -e "       Options: "
+read options
+echo -e "       Dump: "
+read dump
+echo -e "       Pass: "
+read pass
+echo -e "#ACEASTA ESTE PARTITIA LINUX $partitie" >> /etc/fstab
+echo `blkid $partitie | awk '{print $2}'` $mountpoint $type $options $dump $pass >> /etc/fstab
 mount -a
 }
-function partition_windows(){
+
+
+function partition_windows()
+{
 echo -e "       Partition: "
 read partitie
 echo -e "       Mountpoint: "
 read mountpoint
 echo -e "       Type: "
 read type
-
-echo "$partitie $mountpoint $type defaults 0 0" >> /etc/fstab
+echo -e "       Options: "
+read options
+echo -e "       Dump: "
+read dump
+echo -e "       Pass: "
+read pass
+echo -e "#ACEASTA ESTE PARTITIA WINDOWS $partitie" >> /etc/fstab
+echo "$partitie $mountpoint $type $options $dump $pass" >> /etc/fstab
 mount -a
-
 }
-function swapp(){
+
+
+function swapp()
+{
 read -p "       Swap? " swapp
 
 mkswap $swapp
 swapon $swapp
+
+echo -e "#ACEASTA ESTE PARTITIA SWAPPPP $swapp" >> /etc/fstab
 echo `blkid $swapp | awk '{print $2}'` swap swap defaults 1 1 >> /etc/fstab
 mount -a
 
@@ -33,17 +54,37 @@ echo "          List swap: "
 swapon  -s
 sleep 15
 }
+
+
+function LSBLK()
+{
+lsblk
+sleep 15
+}
+
+
+function UUID()
+{
+echo -e "     Partition: "
+read partitie
+echo -e `blkid $partitie | awk '{print $3}'`
+sleep 15
+}
+
+
 show_menu()
 {
        clear
        echo -e ""
        echo "   ************ FSTABX **************"
-       echo "   Created by D.Luta 4rodeb@gmail.com"
-       echo "   Version 0.2"
+       echo "   Created by S.Alexandru alexandrumarianstefan@gmail.com"
+       echo "   Version 0.3"
        echo "   1. Add partition Linux in /etc/fstab"
        echo "   2. Add partition Windows in /etc/fstab"
        echo "   3. Add partition swap in /etc/fstab"
-       echo "   4. Exit"
+       echo "   4. List file systems"
+       echo "   5. Show partitions ID"
+       echo "   6. Exit"
        echo "   *********************************"
 }
 
@@ -59,12 +100,14 @@ input()
                1) partition_linux;;
                2) partition_windows;;
                3) swapp;;
-               4) exit 0;;
+               4) LSBLK;;
+               5) UUID;;
+               6) exit 0;;
                *) echo "Enter Valid Option!!"
                        read -p "Press any key to Continue...."
 
                esac
-       }
+}
 
 
 while true
